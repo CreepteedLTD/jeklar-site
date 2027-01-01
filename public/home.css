@@ -64,7 +64,13 @@ ul{padding:0;list-style:none}
   border:1px solid transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 26px rgba(0,0,0,.35);
   -webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6)}
 .btn.small{min-height:44px;padding:0 18px;border-radius:999px;font-size:15px}
-.stores{display:flex;flex-wrap:wrap;gap:12px}
+.stores{display:flex;flex-wrap:wrap;align-items:center;gap:12px;--bh:56px}
+/* Official store badges, used as supplied. The Google Play file carries its own clear space,
+   so it is drawn larger and pulled in by that margin to match the App Store badge height. */
+.badge{display:inline-flex;border-radius:10px;transition:transform .12s ease}
+.badge:active{transform:scale(.97)}
+.badge img{height:var(--bh);width:auto;max-width:none}
+.badge.play img{height:calc(var(--bh)*250/168);margin:calc(var(--bh)*-41/168)}
 
 /* Header */
 .top{position:fixed;inset:14px 0 auto;z-index:50;pointer-events:none}
@@ -93,13 +99,16 @@ ul{padding:0;list-style:none}
 h1{font:800 clamp(38px,5.4vw,68px)/1.02 var(--font);letter-spacing:-.035em;margin:20px 0 22px;text-wrap:balance}
 .lead{max-width:34em;color:#D3D5D8;font-size:clamp(17px,1.5vw,20px);line-height:1.6;margin-bottom:34px;text-wrap:pretty}
 .note{margin-top:18px;color:var(--secondary);font-size:14px}
-.hero-phone{justify-self:center;align-self:end;--w:300px;margin-bottom:56px}
+.hero-phone{justify-self:center;align-self:end;--w:320px;margin-bottom:0}
 
 /* Phone: the capture itself, unmodified, inside a drawn outline */
 .phone{--w:300px;width:var(--w);max-width:100%;padding:calc(var(--w)*.022);border-radius:calc(var(--w)*.17);
   background:linear-gradient(145deg,#3A3C40,#0A0A0B 38%,#050505 62%,#2B2D30);
   box-shadow:0 0 0 1px rgba(255,255,255,.1),inset 0 0 0 1px rgba(0,0,0,.8),0 50px 90px rgba(0,0,0,.6),0 12px 28px rgba(0,0,0,.5)}
 .phone img{width:100%;border-radius:calc(var(--w)*.15);background:var(--ground)}
+/* Train screens are cut off above the dock; the capture itself is not edited */
+.phone.crop{padding-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0;overflow:hidden;aspect-ratio:402/722;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 -10px 90px rgba(0,0,0,.5)}
+.phone.crop img{border-bottom-left-radius:0;border-bottom-right-radius:0}
 
 /* Sections */
 section{padding:112px 0}
@@ -128,7 +137,8 @@ h3{font:800 20px/1.25 var(--font);letter-spacing:-.015em}
 .rail figcaption span{display:block;margin-top:6px;color:var(--secondary);font-size:15px;line-height:1.5}
 
 /* Appearance */
-.looks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding:64px}
+.looks{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;padding:64px 64px 0}
+.looks .copy{padding-bottom:64px;align-self:center}
 .looks .duo{display:flex;justify-content:center;gap:20px}
 .looks .phone{--w:230px}
 
@@ -176,9 +186,10 @@ footer a:hover{color:var(--text)}
   section{padding:84px 0}
   .hero-grid{grid-template-columns:minmax(0,1fr);gap:8px;padding-top:128px;min-height:0}
   .hero-copy{padding-bottom:40px}
-  .hero-phone{--w:280px;margin-bottom:24px}
+  .hero-phone{--w:290px;margin-bottom:0}
   .split{grid-template-columns:minmax(0,1fr);gap:48px}
-  .looks{grid-template-columns:minmax(0,1fr);gap:36px;padding:40px 24px}
+  .looks{grid-template-columns:minmax(0,1fr);gap:0;padding:40px 24px 0}
+  .looks .copy{padding-bottom:36px}
   .owners{padding:36px 24px}
   .owners ul{grid-template-columns:1fr}
   .plans{grid-template-columns:1fr}
@@ -193,17 +204,18 @@ footer a:hover{color:var(--text)}
   .pair{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr}
   .stat+.stat{padding-left:0;border-left:0;border-top:1px solid var(--hair)}
+  .stores{--bh:48px}
   .stores .btn{flex:1 1 100%}
   .hero-phone{--w:min(270px,76vw)}
-  .looks{padding:36px 16px}
-  .looks .copy{padding:0 4px}
+  .looks{padding:36px 16px 0}
+  .looks .copy{padding:0 4px 32px}
   .looks .phone{--w:min(170px,36vw)}
   .looks .duo{gap:12px}
   .cta{padding:64px 20px;margin-bottom:64px}
 }
 
 /* Preferences */
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:active{transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.badge{transition:none}.btn:active,.badge:active{transform:none}}
 @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
   .glass,.btn.quiet{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--raised);border:1.5px solid var(--edge);box-shadow:none}
   :root{--secondary:#C9CCD0;--edge:#9A9EA3;--hair:rgba(255,255,255,.28)}
