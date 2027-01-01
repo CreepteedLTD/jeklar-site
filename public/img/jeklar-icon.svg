@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>jeklar — Signature J app icon master, default / dark (1024, unmasked)</title>
+  <g id="background">
+    <rect id="background-fill" width="1024" height="1024" fill="#0C0C0D"/>
+  </g>
+  <g id="foreground" transform="translate(187.89 174.5) scale(2.8125)">
+    <path id="j" fill="#F4F0E8" d="M50.93 24L210.93 24L191.53 134C183.55 179.29 140.36 216 95.07 216C49.79 216 19.55 179.29 27.53 134L36 86L95.41 112L92.94 126C90.99 137.05 98.37 146 109.42 146C120.46 146 130.99 137.05 132.94 126L142.82 70L62.82 70Z"/>
+  </g>
+</svg>
