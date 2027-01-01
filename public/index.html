@@ -4,110 +4,139 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jeklar — Workouts built for your gym</title>
-<meta name="description" content="Jeklar builds today's workout from the gym you are actually standing in. 3,500+ gyms already mapped. Pick yours, say how long you have, and train set by set.">
-<meta name="theme-color" content="#0B0C0F">
+<meta name="description" content="Jeklar builds today’s workout from the gym you are actually standing in, or from your home gym. 3,500+ gyms already mapped. Pick yours, say how long you have, and train set by set.">
+<meta name="theme-color" content="#0B0B0C">
+<meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://jeklar.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jeklar.com/">
 <meta property="og:title" content="Jeklar — Workouts built for your gym">
-<meta property="og:description" content="Today's workout from what's really in your gym. Guided set by set, progressed from your own logs.">
-<meta property="og:image" content="https://jeklar.com/img/og.jpg">
+<meta property="og:description" content="Today’s workout from what’s really in your gym. Guided set by set, progressed from your own logs.">
+<meta property="og:image" content="https://jeklar.com/img/og-jeklar.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/BarlowCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/svg+xml" href="/img/jeklar-icon.svg">
+<link rel="icon" type="image/png" href="/img/jeklar-touch-icon.png">
+<link rel="apple-touch-icon" href="/img/jeklar-touch-icon.png">
+<link rel="preload" href="/fonts/Manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/home.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/"><img src="/img/icon.png" alt="" width="30" height="30">JEKLAR</a>
-    <nav>
-      <a href="#how">How it works</a>
-      <a href="#owners">Gym owners</a>
-      <a href="#plans">Plans</a>
-      <a class="btn small" href="#get">Get Jeklar</a>
-    </nav>
+    <div class="bar glass">
+      <a class="brand" href="/" aria-label="Jeklar home"><img src="/img/jeklar-lockup.svg" width="744" height="300" alt="Jeklar"></a>
+      <nav aria-label="Sections">
+        <a href="#gym">Your gym</a>
+        <a href="#guided">Guided sets</a>
+        <a href="#progress">Progress</a>
+        <a href="#owners">Gym owners</a>
+        <a href="#plans">Plans</a>
+        <a class="btn small" href="#get">Get the app</a>
+      </nav>
+    </div>
   </div>
 </header>
 
-<main>
+<main id="main">
   <div class="hero">
-    <picture>
-      <source media="(min-width:900px)" srcset="/img/hero-wide.webp" width="2400" height="1029">
-      <img src="/img/hero-narrow.webp" width="1200" height="800" alt="Jeklar on five phones: progress, session plan, home, set entry and exercise how-to">
+    <!-- Hero media slot. Replace the two files (any aspect ratio; the image covers the slot)
+         and adjust --hero-focus in home.css. Current image: CC0 gym interior, a placeholder
+         until the launch photography is ready. -->
+    <picture class="hero-media">
+      <source media="(min-width:900px)" srcset="/img/gym-wide.webp" width="1600" height="960">
+      <img src="/img/gym-narrow.webp" width="900" height="540" alt="" fetchpriority="high">
     </picture>
-    <div class="hero-copy wrap">
-      <h1 class="sr-only">Workouts built for your gym</h1>
-      <span class="badge"><i></i>iOS · Android</span>
-      <p class="lead">Jeklar builds today's workout from the gym you are actually standing in — its racks, machines and dumbbells — then walks you through it set by set. 3,500+ gyms are already in the app.</p>
-      <div class="actions">
-        <a class="btn" href="https://apps.apple.com/si/app/jeklar/id6816985850">Download on the App Store</a>
-        <a class="btn" href="https://play.google.com/store/apps/details?id=com.creepteed.jeklar">Get it on Google Play</a>
-        <a class="btn ghost" href="#how">See how it works</a>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="chip glass"><i></i>iPhone and Android</span>
+        <h1>A workout built for the gym you’re standing in</h1>
+        <p class="lead">Jeklar knows the racks, machines and dumbbells in your gym, or in your home gym, and writes today’s session from exactly that. Then it walks you through it, set by set.</p>
+        <div class="stores">
+          <a class="btn" href="https://apps.apple.com/si/app/jeklar/id6816985850"><span><small>Download on the</small>App Store</span></a>
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.creepteed.jeklar"><span><small>Get it on</small>Google Play</span></a>
+          <a class="btn quiet" href="#gym">See how it works</a>
+        </div>
+        <p class="note">Free to start. 3,500+ gyms are already in the app.</p>
       </div>
+      <figure class="phone crop hero-phone">
+        <img src="/img/app/home.webp" width="660" height="1435" alt="Jeklar’s Train screen for a demo gym: a photo of the gym, the heading Built for today and a Generate a session button">
+      </figure>
     </div>
   </div>
 
-  <section id="how">
+  <section id="gym">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Your equipment, not a template</p>
+        <h2>Written from what’s actually in the room</h2>
+        <p class="sub">Generic programs prescribe machines your gym doesn’t have. Jeklar starts from the equipment list of the place you train, plus your goals and your history, so every exercise in the plan is one you can do there.</p>
+        <div class="pair">
+          <div class="tile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg>
+            <h3>A real gym</h3>
+            <p>Choose from 3,500+ gyms already mapped with their equipment. There’s a good chance yours is ready to go.</p>
+          </div>
+          <div class="tile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5M6 9.5V19h12V9.5"/><path d="M9 14.5h6M8 13v3M16 13v3"/></svg>
+            <h3>Your home gym</h3>
+            <p>Add it from a few photos. The AI reads the equipment, you tidy the list, and sessions use only what you own.</p>
+          </div>
+        </div>
+        <ul class="ticks">
+          <li>Say how long you have and get a performable session with warm-up, working sets and loads.</li>
+          <li>Station taken? Swap the exercise mid-workout and keep going.</li>
+        </ul>
+      </div>
+      <figure class="phone" style="--w:min(320px,80vw)">
+        <img src="/img/app/overview.webp" width="660" height="1435" loading="lazy" alt="A generated Upper body session: 45 minutes, 5 exercises, 14 working sets, each exercise listed with the equipment it uses">
+      </figure>
+    </div>
+  </section>
+
+  <section id="guided">
     <div class="wrap">
-      <p class="eyebrow">How it works</p>
-      <h2>"I have 45 minutes."<br><em>That's enough.</em></h2>
-      <p class="sub">Generic programs prescribe machines your gym doesn't have. Jeklar knows this room's equipment and your body, goals and history.</p>
-      <div class="steps">
-        <div class="step"><h3>Pick your gym</h3><p>Choose from 3,500+ gyms already in Jeklar, or add your own from a few photos — the AI reads the equipment and you tidy the list.</p></div>
-        <div class="step"><h3>Say how long you have</h3><p>Your goals and training profile do the rest. You get a performable session with warm-up, working sets and loads.</p></div>
-        <div class="step"><h3>Train set by set</h3><p>Log reps and kg as you go, with rest timers and how-to demos. Every set you log shapes the next session.</p></div>
+      <p class="eyebrow">Guided, start to finish</p>
+      <h2>Set by set, with a demo for every movement</h2>
+      <p class="sub">A short set-up covers your goal, your experience and how long you train. After that you just follow the session: what to lift, how to do it, when to rest.</p>
+      <div class="rail" role="group" aria-label="Screens from a workout" tabindex="0">
+        <figure>
+          <div class="phone"><img src="/img/app/set.webp" width="660" height="1435" loading="lazy" alt="The set screen: Dumbbell bench press, set 1 of 3, steppers for reps and kilograms and a Done set button"></div>
+          <figcaption><b>Log every set</b><span>Big steppers for reps and kg, your target and last time in view.</span></figcaption>
+        </figure>
+        <figure>
+          <div class="phone"><img src="/img/app/how-to.webp" width="660" height="1435" loading="lazy" alt="An exercise page with a movement demo that highlights the working muscles, today’s target and numbered steps"></div>
+          <figcaption><b>See how it’s done</b><span>A movement demo, the muscles it works and step-by-step cues.</span></figcaption>
+        </figure>
+        <figure>
+          <div class="phone"><img src="/img/app/rest.webp" width="660" height="1435" loading="lazy" alt="The rest timer counting down, with the next set shown underneath"></div>
+          <figcaption><b>Rest, then go</b><span>A timer between sets and the next one already lined up.</span></figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <section id="screens" aria-label="Screenshots">
+  <section id="progress">
     <div class="wrap">
-      <p class="eyebrow">Inside the app</p>
-      <h2>Built for the <em>gym floor</em></h2>
-      <p class="sub">Near-black so it doesn't glare in a dim room, numbers you can read at arm's length, buttons big enough for chalky thumbs.</p>
-    </div>
-    <div class="rail">
-      <figure><img src="/img/01-home.webp" width="603" height="1311" alt="Home screen for your gym" loading="lazy"><figcaption>Your gym</figcaption></figure>
-      <figure><img src="/img/02-session.webp" width="603" height="1311" alt="Generated session plan" loading="lazy"><figcaption>Today's session</figcaption></figure>
-      <figure><img src="/img/03-set.webp" width="603" height="1311" alt="Logging reps and kilograms for a set" loading="lazy"><figcaption>Log every set</figcaption></figure>
-      <figure><img src="/img/04-how-to.webp" width="603" height="1311" alt="Exercise how-to with muscle highlight" loading="lazy"><figcaption>How-to demos</figcaption></figure>
-      <figure><img src="/img/05-rest.webp" width="603" height="1311" alt="Rest timer between sets" loading="lazy"><figcaption>Rest timer</figcaption></figure>
-      <figure><img src="/img/06-progress.webp" width="603" height="1311" alt="Consistency and weekly volume charts" loading="lazy"><figcaption>Progress</figcaption></figure>
-      <figure><img src="/img/07-lift.webp" width="603" height="1311" alt="Progress chart for a single lift" loading="lazy"><figcaption>Per-lift history</figcaption></figure>
-      <figure><img src="/img/08-achievements.webp" width="603" height="1311" alt="Achievements" loading="lazy"><figcaption>Achievements</figcaption></figure>
-    </div>
-  </section>
-
-  <section id="features">
-    <div class="wrap">
-      <p class="eyebrow">Why Jeklar</p>
-      <h2>A coach that knows <em>this room</em></h2>
-      <p class="sub">We've already mapped more than 3,500 gyms and their equipment, so there's a good chance yours is ready to go.</p>
-      <div class="grid">
-        <div class="card">
-          <svg viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/></svg>
-          <h3>Your equipment, not a template</h3>
-          <p>Sessions use what's really there. Station taken? Swap the exercise mid-workout and keep going.</p>
-        </div>
-        <div class="card">
-          <svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>
-          <h3>Progressive overload, automatically</h3>
-          <p>Lifts that are moving get progressed, stalled ones get held — and you can see what moved.</p>
-        </div>
-        <div class="card">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>
-          <h3>Guided, start to finish</h3>
-          <p>Warm-up, working sets, rest timers and step-by-step how-tos with the muscles each move works.</p>
-        </div>
-        <div class="card">
-          <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>
-          <h3>Private by default</h3>
-          <p>No ads, no third-party tracking, nothing sold. Apple Health is optional, and deleting your account removes everything at once.</p>
-        </div>
+      <p class="eyebrow">Progress from your own logs</p>
+      <h2>Every set you log shapes the next session</h2>
+      <p class="sub">Lifts that are moving get progressed, stalled ones get held, and you can see what moved.</p>
+      <div class="rail" role="group" aria-label="Progress screens" tabindex="0">
+        <figure>
+          <div class="phone"><img src="/img/app/progress.webp" width="660" height="1435" loading="lazy" alt="The Progress screen: training days, a consistency grid and working sets per week"></div>
+          <figcaption><b>Consistency</b><span>Training days and weekly working sets at a glance.</span></figcaption>
+        </figure>
+        <figure>
+          <div class="phone"><img src="/img/app/lift.webp" width="660" height="1435" loading="lazy" alt="History for one lift: best and last set, estimated one-rep max, trend and a chart"></div>
+          <figcaption><b>Per-lift history</b><span>Best, last, estimated 1RM and whether it’s moving.</span></figcaption>
+        </figure>
+        <figure>
+          <div class="phone"><img src="/img/app/achievements.webp" width="660" height="1435" loading="lazy" alt="The Achievements screen with unlocked levels and progress bars"></div>
+          <figcaption><b>Achievements</b><span>Milestones for the work you’ve actually put in.</span></figcaption>
+        </figure>
       </div>
+
       <div class="stats">
         <div class="stat"><b>3,500+</b><span>Gyms in the collection</span></div>
         <div class="stat"><b>5</b><span>Free sessions a month</span></div>
@@ -116,28 +145,47 @@
     </div>
   </section>
 
-  <section id="owners">
-    <div class="wrap split">
-      <div>
-        <p class="eyebrow">For gym owners</p>
-        <h2>Your gym may <em>already be here</em></h2>
-        <p class="sub">With 3,500+ gyms in Jeklar, there's a good chance members are already training at yours. Work with us and make sure what they see is right.</p>
-        <ul>
-          <li><span><strong>Claim and update your listing.</strong> Correct the equipment, add photos and keep the details current, so every session matches your floor.</span></li>
-          <li><span><strong>Special offers for partner gyms.</strong> Get in touch and we'll tell you what we can do for your members and your gym.</span></li>
-          <li><span><strong>Not listed yet?</strong> Add it from photos — the AI reads the equipment — and publish it for everyone after a quick ownership check. Free.</span></li>
-          <li><span><strong>More for owners is coming.</strong> We're building Jeklar with gyms, not just for lifters. Tell us what would help you.</span></li>
-        </ul>
-        <p style="margin-top:32px"><a class="btn" href="mailto:arthur.artsabliuk@gmail.com?subject=Jeklar%20for%20my%20gym">Contact us about your gym</a></p>
+  <section id="appearance" class="flush" aria-labelledby="looks-title">
+    <div class="wrap">
+      <div class="sheet looks">
+        <div class="copy">
+          <p class="eyebrow">Made for the gym floor</p>
+          <h2 id="looks-title">Dark for a dim room. Light when you want it.</h2>
+          <p class="sub">Numbers you can read at arm’s length and controls big enough for chalky thumbs. Pick dark or light in Account, and your gym’s own photo stays front and centre either way.</p>
+          <ul class="ticks">
+            <li>No ads, no third-party tracking, nothing sold.</li>
+            <li>Apple Health is optional, and deleting your account removes everything at once.</li>
+          </ul>
+        </div>
+        <div class="duo">
+          <figure class="phone crop"><img src="/img/app/train-dark.webp" width="660" height="1435" loading="lazy" alt="The Train screen in the dark appearance"></figure>
+          <figure class="phone crop"><img src="/img/app/train-light.webp" width="660" height="1435" loading="lazy" alt="The same Train screen in the light appearance"></figure>
+        </div>
       </div>
-      <img src="/img/01-home.webp" width="603" height="1311" alt="A gym's home screen in Jeklar" loading="lazy">
     </div>
   </section>
 
-  <section id="plans">
+  <section id="owners" class="flush">
+    <div class="wrap">
+      <div class="sheet owners">
+        <p class="eyebrow">For gym owners</p>
+        <h2>Your gym may already be here</h2>
+        <p class="sub">With 3,500+ gyms in Jeklar, there’s a good chance members are already training at yours. Work with us and make sure what they see is right.</p>
+        <ul>
+          <li><strong>Claim and update your listing.</strong> Correct the equipment, add photos and keep the details current, so every session matches your floor.</li>
+          <li><strong>Special offers for partner gyms.</strong> Get in touch and we’ll tell you what we can do for your members and your gym.</li>
+          <li><strong>Not listed yet?</strong> Add it from photos — the AI reads the equipment — and publish it for everyone after a quick ownership check. Free.</li>
+          <li><strong>More for owners is coming.</strong> We’re building Jeklar with gyms, not just for lifters. Tell us what would help you.</li>
+        </ul>
+        <a class="btn quiet" href="mailto:arthur.artsabliuk@gmail.com?subject=Jeklar%20for%20my%20gym">Contact us about your gym</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="plans" class="flush">
     <div class="wrap">
       <p class="eyebrow">Plans</p>
-      <h2>Start <em>free</em></h2>
+      <h2>Start free</h2>
       <p class="sub">Billed and cancelled through the App Store or Google Play. Longer periods save up to 20%.</p>
       <div class="plans">
         <div class="plan">
@@ -159,24 +207,25 @@
     </div>
   </section>
 
-  <section id="get" class="cta">
-    <div class="wrap">
-      <img src="/img/icon.png" width="96" height="96" alt="">
-      <h2>Now on the <em>App Store</em> and <em>Google Play</em></h2>
-      <p class="sub">Jeklar for iPhone and Android is out. Download it, or talk to us about your gym.</p>
-      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-        <a class="btn" href="https://apps.apple.com/si/app/jeklar/id6816985850">Download on the App Store</a>
-        <a class="btn" href="https://play.google.com/store/apps/details?id=com.creepteed.jeklar">Get it on Google Play</a>
-        <a class="btn ghost" href="mailto:arthur.artsabliuk@gmail.com?subject=Jeklar">Email us</a>
+  <div class="wrap">
+    <section id="get" class="sheet cta" aria-labelledby="get-title">
+      <img class="bg" src="/img/gym-narrow.webp" width="900" height="540" alt="" loading="lazy">
+      <img class="mark" src="/img/jeklar-icon.svg" width="76" height="76" alt="">
+      <h2 id="get-title">Train with what’s in the room</h2>
+      <p class="sub">Jeklar is on the App Store and Google Play. Download it, or talk to us about your gym.</p>
+      <div class="stores">
+        <a class="btn" href="https://apps.apple.com/si/app/jeklar/id6816985850"><span><small>Download on the</small>App Store</span></a>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.creepteed.jeklar"><span><small>Get it on</small>Google Play</span></a>
       </div>
-    </div>
-  </section>
+      <a class="mail" href="mailto:arthur.artsabliuk@gmail.com?subject=Jeklar">Email us</a>
+    </section>
+  </div>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Jeklar · Made by Artur Artsabliuk</span>
-    <nav><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a></nav>
+    <span>© 2027 Jeklar · Made by Artur Artsabliuk</span>
+    <nav aria-label="Legal and support"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a></nav>
   </div>
 </footer>
 
